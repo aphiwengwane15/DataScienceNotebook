@@ -1,0 +1,688 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyORPlt23ZcRs1tNwh6IM2uT",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/aphiwengwane15/DataScienceNotebook/blob/main/Untitled0.ipynb%20mshoza\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 694
+        },
+        "collapsed": true,
+        "id": "jnypj80mg6fr",
+        "outputId": "2276e27e-0ca8-4715-afa4-e3fe20d5a7f3"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Requirement already satisfied: seaborn in /usr/local/lib/python3.12/dist-packages (0.13.2)\n",
+            "Requirement already satisfied: lxml in /usr/local/lib/python3.12/dist-packages (6.1.0)\n",
+            "Requirement already satisfied: openpyxl in /usr/local/lib/python3.12/dist-packages (3.1.5)\n",
+            "Requirement already satisfied: numpy!=1.24.0,>=1.20 in /usr/local/lib/python3.12/dist-packages (from seaborn) (2.0.2)\n",
+            "Requirement already satisfied: pandas>=1.2 in /usr/local/lib/python3.12/dist-packages (from seaborn) (2.2.2)\n",
+            "Requirement already satisfied: matplotlib!=3.6.1,>=3.4 in /usr/local/lib/python3.12/dist-packages (from seaborn) (3.10.0)\n",
+            "Requirement already satisfied: et-xmlfile in /usr/local/lib/python3.12/dist-packages (from openpyxl) (2.0.0)\n",
+            "Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (1.3.3)\n",
+            "Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (0.12.1)\n",
+            "Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (4.62.1)\n",
+            "Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (1.5.0)\n",
+            "Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (26.1)\n",
+            "Requirement already satisfied: pillow>=8 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (11.3.0)\n",
+            "Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (3.3.2)\n",
+            "Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.12/dist-packages (from matplotlib!=3.6.1,>=3.4->seaborn) (2.9.0.post0)\n",
+            "Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas>=1.2->seaborn) (2025.2)\n",
+            "Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas>=1.2->seaborn) (2026.1)\n",
+            "Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.7->matplotlib!=3.6.1,>=3.4->seaborn) (1.17.0)\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "               0         1                                 2          3    4  \\\n",
+              "0           John       Doe                 120 jefferson st.  Riverside   NJ   \n",
+              "1           Jack  McGinnis                      220 hobo Av.      Phila   PA   \n",
+              "2  John \"Da Man\"    Repici                 120 Jefferson St.  Riverside   NJ   \n",
+              "3        Stephen     Tyler  7452 Terrace \"At the Plaza\" road   SomeTown   SD   \n",
+              "4            NaN  Blankman                               NaN   SomeTown   SD   \n",
+              "\n",
+              "       5  \n",
+              "0   8075  \n",
+              "1   9119  \n",
+              "2   8075  \n",
+              "3  91234  \n",
+              "4    298  "
+            ],
+            "text/html": [
+              "\n",
+              "  <div id=\"df-2f41c348-165a-4b29-8c3a-71f1016c6e5f\" class=\"colab-df-container\">\n",
+              "    <div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>0</th>\n",
+              "      <th>1</th>\n",
+              "      <th>2</th>\n",
+              "      <th>3</th>\n",
+              "      <th>4</th>\n",
+              "      <th>5</th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>0</th>\n",
+              "      <td>John</td>\n",
+              "      <td>Doe</td>\n",
+              "      <td>120 jefferson st.</td>\n",
+              "      <td>Riverside</td>\n",
+              "      <td>NJ</td>\n",
+              "      <td>8075</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>1</th>\n",
+              "      <td>Jack</td>\n",
+              "      <td>McGinnis</td>\n",
+              "      <td>220 hobo Av.</td>\n",
+              "      <td>Phila</td>\n",
+              "      <td>PA</td>\n",
+              "      <td>9119</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>2</th>\n",
+              "      <td>John \"Da Man\"</td>\n",
+              "      <td>Repici</td>\n",
+              "      <td>120 Jefferson St.</td>\n",
+              "      <td>Riverside</td>\n",
+              "      <td>NJ</td>\n",
+              "      <td>8075</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>3</th>\n",
+              "      <td>Stephen</td>\n",
+              "      <td>Tyler</td>\n",
+              "      <td>7452 Terrace \"At the Plaza\" road</td>\n",
+              "      <td>SomeTown</td>\n",
+              "      <td>SD</td>\n",
+              "      <td>91234</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4</th>\n",
+              "      <td>NaN</td>\n",
+              "      <td>Blankman</td>\n",
+              "      <td>NaN</td>\n",
+              "      <td>SomeTown</td>\n",
+              "      <td>SD</td>\n",
+              "      <td>298</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div>\n",
+              "    <div class=\"colab-df-buttons\">\n",
+              "\n",
+              "  <div class=\"colab-df-container\">\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-2f41c348-165a-4b29-8c3a-71f1016c6e5f')\"\n",
+              "            title=\"Convert this dataframe to an interactive table.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\">\n",
+              "    <path d=\"M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "\n",
+              "  <style>\n",
+              "    .colab-df-container {\n",
+              "      display:flex;\n",
+              "      gap: 12px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert {\n",
+              "      background-color: #E8F0FE;\n",
+              "      border: none;\n",
+              "      border-radius: 50%;\n",
+              "      cursor: pointer;\n",
+              "      display: none;\n",
+              "      fill: #1967D2;\n",
+              "      height: 32px;\n",
+              "      padding: 0 0 0 0;\n",
+              "      width: 32px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert:hover {\n",
+              "      background-color: #E2EBFA;\n",
+              "      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "      fill: #174EA6;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-buttons div {\n",
+              "      margin-bottom: 4px;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert {\n",
+              "      background-color: #3B4455;\n",
+              "      fill: #D2E3FC;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert:hover {\n",
+              "      background-color: #434B5C;\n",
+              "      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "      fill: #FFFFFF;\n",
+              "    }\n",
+              "  </style>\n",
+              "\n",
+              "    <script>\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#df-2f41c348-165a-4b29-8c3a-71f1016c6e5f button.colab-df-convert');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      async function convertToInteractive(key) {\n",
+              "        const element = document.querySelector('#df-2f41c348-165a-4b29-8c3a-71f1016c6e5f');\n",
+              "        const dataTable =\n",
+              "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
+              "                                                    [key], {});\n",
+              "        if (!dataTable) return;\n",
+              "\n",
+              "        const docLinkHtml = 'Like what you see? Visit the ' +\n",
+              "          '<a target=\"_blank\" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'\n",
+              "          + ' to learn more about interactive tables.';\n",
+              "        element.innerHTML = '';\n",
+              "        dataTable['output_type'] = 'display_data';\n",
+              "        await google.colab.output.renderOutput(dataTable, element);\n",
+              "        const docLink = document.createElement('div');\n",
+              "        docLink.innerHTML = docLinkHtml;\n",
+              "        element.appendChild(docLink);\n",
+              "      }\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "\n",
+              "    </div>\n",
+              "  </div>\n"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "dataframe",
+              "variable_name": "df",
+              "summary": "{\n  \"name\": \"df\",\n  \"rows\": 6,\n  \"fields\": [\n    {\n      \"column\": 0,\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 5,\n        \"samples\": [\n          \"Jack\",\n          \"Joan \\\"the bone\\\", Anne\",\n          \"John \\\"Da Man\\\"\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": 1,\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 6,\n        \"samples\": [\n          \"Doe\",\n          \"McGinnis\",\n          \"Jet\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": 2,\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 5,\n        \"samples\": [\n          \"220 hobo Av.\",\n          \"9th, at Terrace plc\",\n          \"120 Jefferson St.\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": 3,\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 4,\n        \"samples\": [\n          \"Phila\",\n          \"Desert City\",\n          \"Riverside\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": 4,\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 5,\n        \"samples\": [\n          \" PA\",\n          \"CO\",\n          \"SD\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": 5,\n      \"properties\": {\n        \"dtype\": \"number\",\n        \"std\": 35380,\n        \"min\": 123,\n        \"max\": 91234,\n        \"num_unique_values\": 5,\n        \"samples\": [\n          9119,\n          123,\n          91234\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    }\n  ]\n}"
+            }
+          },
+          "metadata": {},
+          "execution_count": 3
+        }
+      ],
+      "source": [
+        "import pandas as pd\n",
+        "import requests # Import the requests library\n",
+        "\n",
+        "# Removed piplite and replaced with !pip install for Colab environment\n",
+        "!pip install seaborn lxml openpyxl\n",
+        "\n",
+        "filaname  =\"https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0101EN-SkillsNetwork/labs/Module%205/data/addresses.csv\"\n",
+        "\n",
+        "# Replaced pyodide's pyfetch with requests for downloading the file\n",
+        "def download_file(url, local_filename):\n",
+        "    with requests.get(url, stream=True) as r:\n",
+        "        r.raise_for_status()\n",
+        "        with open(local_filename, 'wb') as f:\n",
+        "            for chunk in r.iter_content(chunk_size=8192):\n",
+        "                f.write(chunk)\n",
+        "\n",
+        "download_file(filaname, \"addresses.csv\")\n",
+        "\n",
+        "df = pd.read_csv(\"addresses.csv\", header=None)\n",
+        "df.head()"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.columns = [\"First Name\", \"Last Name\", \"Location\", \"City\", \"State\", \"Area Code\"]\n",
+        "df.columns[]"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 141
+        },
+        "id": "-kyHVTJYkDti",
+        "outputId": "ca07f120-58b7-4e78-ae86-0f45a3391904"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "SyntaxError",
+          "evalue": "invalid syntax (1186281274.py, line 2)",
+          "traceback": [
+            "\u001b[0;36m  File \u001b[0;32m\"/tmp/ipykernel_2573/1186281274.py\"\u001b[0;36m, line \u001b[0;32m2\u001b[0m\n\u001b[0;31m    df.columns[]\u001b[0m\n\u001b[0m               ^\u001b[0m\n\u001b[0;31mSyntaxError\u001b[0m\u001b[0;31m:\u001b[0m invalid syntax\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.columns = [\"First Name\", \"Last Name\", \"Location\", \"City\", \"State\", \"Area Code\"]\n",
+        "df[[\"First Name\", \"Last Name\",\"City\", \"State\", \"Area Code\"]]\n",
+        "df.head()"
+      ],
+      "metadata": {
+        "id": "jeGcw1cypNWl"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.loc[0]"
+      ],
+      "metadata": {
+        "id": "b_BSnICRqvRm"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.loc[[0,1,2], \"First Name\"]"
+      ],
+      "metadata": {
+        "id": "tqdkWvUxs6l9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.iloc[[0,1,2], 0]"
+      ],
+      "metadata": {
+        "id": "CS6heKshtc6J"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "\n",
+        "\n",
+        "df= pd.DataFrame(np.array([[1, 2, 3 ,],[4, 5, 6],[7, 8, 9]]), columns=['a', 'b', 'c'])\n",
+        "\n",
+        "df"
+      ],
+      "metadata": {
+        "id": "xAFGlbEFt4V9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df = df.transform(func=lambda x: x + 10 )\n",
+        "df"
+      ],
+      "metadata": {
+        "id": "eC7WbDzp0g8A"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "result = df.transform(func=['sqrt'])\n",
+        "result"
+      ],
+      "metadata": {
+        "id": "MeMPjTC51PSX"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import json\n",
+        "person = {\n",
+        "    'first_name' : 'Mark',\n",
+        "    'last_name' : 'abc',\n",
+        "    'age' : 27,\n",
+        "    'address': {\n",
+        "        \"streetAddress\": \"21 2nd Street\",\n",
+        "        \"city\": \"New York\",\n",
+        "        \"state\": \"NY\",\n",
+        "        \"postalCode\": \"10021-3100\"\n",
+        "    }\n",
+        "\n",
+        "}\n",
+        "\n",
+        "with open('person.joson', 'w') as f:\n",
+        "  json.dump(person, f)"
+      ],
+      "metadata": {
+        "id": "qKZ95l1G2tqP"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "json_object = json.dumps(person, indent= 4)\n",
+        "\n",
+        "with open(\"sample.json\", \"w\") as outfile:\n",
+        "  outfile.write(json_object)\n",
+        "  print(json_object)"
+      ],
+      "metadata": {
+        "id": "A7-oqVf9528M"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import json\n",
+        "\n",
+        "with open('sample.json', 'r') as openfile:\n",
+        "\n",
+        "  json_object = json.load(openfile)\n",
+        "\n",
+        "\n",
+        "print(json_object)\n",
+        "print(type(json_object))"
+      ],
+      "metadata": {
+        "id": "ZsCcjemC74HJ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "import urllib.request\n",
+        "\n",
+        "# The original code intended to download an Excel file.\n",
+        "# We will use urllib.request.urlretrieve for this purpose, which is suitable for Colab.\n",
+        "\n",
+        "excel_url = \"https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0101EN-SkillsNetwork/labs/Module%205/data/file_example_XLSX_10.xlsx\"\n",
+        "local_filename = \"file_example_XLSX_10.xlsx\"\n",
+        "\n",
+        "# Download the file\n",
+        "urllib.request.urlretrieve(excel_url, local_filename)\n",
+        "\n",
+        "# Read the excel file into a pandas DataFrame\n",
+        "df = pd.read_excel(local_filename)\n",
+        "df"
+      ],
+      "metadata": {
+        "id": "CwhZQKZH-M5t"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import xml.etree.ElementTree as ET\n",
+        "employee=ET.Element('employee')\n",
+        "details=ET.SubElement(employee, 'details')\n",
+        "first= ET.SubElement(details, 'firstname')\n",
+        "second=ET.SubElement(details, 'lastname')\n",
+        "third=ET.SubElement(details, 'age')\n",
+        "first.text ='Shiv'\n",
+        "second.text ='Mishra'\n",
+        "third.text ='23'\n",
+        "\n",
+        "mydata = ET.ElementTree(employee)\n",
+        "with open('newfile.xml', 'wb') as files:\n",
+        "   mydata.write(files)\n"
+      ],
+      "metadata": {
+        "id": "djCHsldTBfSJ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import xml.etree.ElementTree as ET\n",
+        "import urllib.request # Import urllib.request for downloading\n",
+        "\n",
+        "xml_url = \"https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0101EN-SkillsNetwork/labs/Module%205/data/Sample-employee-XML-file.xml\"\n",
+        "local_filename = \"Sample-employee-XML-file.xml\"\n",
+        "\n",
+        "# Download the XML file using urllib.request\n",
+        "urllib.request.urlretrieve(xml_url, local_filename)\n"
+      ],
+      "metadata": {
+        "id": "O9uRUg6nJFuy"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "tree = ET.parse(local_filename)\n",
+        "root = tree.getroot()\n",
+        "print(f\"root tag: {root.tag}\")\n",
+        "print('_'*30)\n",
+        "for employee in root.findall('employee'):\n",
+        "    firstname = employee.find('firstname').text\n",
+        "    lastname = employee.find('lastname').text\n",
+        "    role = employee.find('role').text\n",
+        "    print(f\"firstname: {firstname}\")\n",
+        "    print(f\"lastname: {lastname}\")\n",
+        "    print(f\"role: {role}\")"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "vt77QkoNO2iG"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "import requests\n",
+        "url = \"https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0101EN-SkillsNetwork/labs/Module%205/data/diabetes.csv\"\n",
+        "filename = \"diabetes.csv\"\n",
+        "response =requests.get(url)\n",
+        "if response.status_code==200:\n",
+        " with open(filename, \"wb\") as f:\n",
+        "  f.write(response.content)\n",
+        "df = pd.read_csv(filename)\n",
+        "df.head()"
+      ],
+      "metadata": {
+        "id": "0XR40l5ZZI0G"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"The first 5 rows of dataframe\")\n",
+        "df.head(5)"
+      ],
+      "metadata": {
+        "id": "DlHQPHcqbKEk"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.shape"
+      ],
+      "metadata": {
+        "id": "QuRd6zP9fi3d"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.info()"
+      ],
+      "metadata": {
+        "id": "BSs2GEXEfv3k"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.describe()"
+      ],
+      "metadata": {
+        "id": "J2zGb-NEgFrm"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "missing_data = df.isnull()\n",
+        "missing_data.head(5)"
+      ],
+      "metadata": {
+        "id": "LXAGwACfhO4A"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for column in missing_data.columns.values.tolist():\n",
+        "    print(column)\n",
+        "    print(missing_data[column].value_counts())\n",
+        "    print(\"\")"
+      ],
+      "metadata": {
+        "id": "3qISYjwHhvlY"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.dtypes"
+      ],
+      "metadata": {
+        "id": "fbZzaiMJiff-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import matplotlib.pyplot as plt\n",
+        "import seaborn as sns\n",
+        "import pandas as pd # Added import for pandas\n",
+        "import requests # Added import for requests\n",
+        "\n",
+        "# Re-define df here to ensure it's available, assuming the diabetes.csv context\n",
+        "url = \"https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0101EN-SkillsNetwork/labs/Module%205/data/diabetes.csv\"\n",
+        "filename = \"diabetes.csv\"\n",
+        "response = requests.get(url)\n",
+        "if response.status_code == 200:\n",
+        "    with open(filename, \"wb\") as f:\n",
+        "        f.write(response.content)\n",
+        "df = pd.read_csv(filename)\n",
+        "\n",
+        "labels= 'Not Diabetic','diabetic'\n",
+        "plt.pie(df['Outcome'].value_counts(), labels=labels,autopct='%0.02f%%')\n",
+        "plt.legend()\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "5KduRP-4i3SH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "ZMaj-WocId27"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "2KYN3Im6mMm3"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
